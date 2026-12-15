@@ -189,6 +189,33 @@
             padding-bottom: 15px;
         }
 
+        /* 店内写真スタイル */
+        .store-photo-wrapper {
+            margin: 22px 0 26px;
+            text-align: center;
+            background: #faf8f5;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .store-photo {
+            width: 100%;
+            max-height: 460px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+
+        .store-photo-caption {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            margin-bottom: 0;
+        }
+
         .important-notice {
             background: var(--accent-red-light);
             border: 2px solid var(--accent-red);
@@ -490,6 +517,9 @@
             .hero-title {
                 font-size: 1.35rem;
             }
+            .store-photo {
+                max-height: 280px;
+            }
             .footer-flex {
                 flex-direction: column;
             }
@@ -536,6 +566,12 @@
         <section id="greeting" class="hero-box">
             <span class="hero-badge">大東町の皆さまへ大切なお知らせ</span>
             <h1 class="hero-title">78年間ありがとうございました。<br>これからもよろしくお願いいたします。</h1>
+
+            <!-- 店内の写真 -->
+            <div class="store-photo-wrapper">
+                <img src="tennai.JPG" alt="小原書店 店内の様子といただいたお花" class="store-photo">
+                <p class="store-photo-caption">皆さまからの温かいお気持ちとお花に囲まれた店内の様子</p>
+            </div>
 
             <p>大東町の皆さま、いつも小原書店をご利用いただき誠にありがとうございます。</p>
             <p>先月お知らせいたしました通り、当店は<strong>【12月31日（木）】</strong>をもちまして、78年間続けてまいりました店頭販売を終了いたします。<br>
