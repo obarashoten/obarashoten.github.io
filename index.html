@@ -14,6 +14,8 @@
             --accent-gold: #8d6e63;
             --accent-green: #2e7d32;
             --accent-green-light: #f1f8e9;
+            --accent-blue: #0d47a1;
+            --accent-blue-light: #e3f2fd;
             --text-dark: #2c2c2c;
             --text-muted: #555555;
             --border-color: #e0dcd3;
@@ -90,6 +92,71 @@
             max-width: 900px;
             margin: 0 auto;
             padding: 115px 5% 60px;
+        }
+
+        /* メディア掲載・反響ボックス（トップ最上部） */
+        .media-banner {
+            background: linear-gradient(135deg, #fffdf5 0%, #fff8e1 100%);
+            border: 2px solid #d4af37;
+            border-radius: 12px;
+            padding: 24px 26px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.15);
+        }
+
+        .media-badge {
+            display: inline-block;
+            background: #b8860b;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            font-family: sans-serif;
+            margin-bottom: 12px;
+        }
+
+        .media-text {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: var(--primary-navy);
+            margin: 0 0 16px;
+            line-height: 1.65;
+        }
+
+        .media-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .media-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.92rem;
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+            transition: opacity 0.2s, transform 0.1s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .media-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-newspaper {
+            background-color: var(--primary-navy);
+            color: white;
+        }
+
+        .btn-facebook {
+            background-color: #1877f2;
+            color: white;
         }
 
         /* ヒーローセクション（感謝と重要なお知らせ） */
@@ -257,6 +324,19 @@
             font-weight: bold;
         }
 
+        .sold-out-notice {
+            display: inline-block;
+            background: #eeeeee;
+            color: #b71c1c;
+            border: 1px solid #d32f2f;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-top: 8px;
+            font-family: sans-serif;
+            font-size: 0.95rem;
+        }
+
         .item-list {
             padding-left: 20px;
             margin: 10px 0;
@@ -394,6 +474,16 @@
             .container {
                 padding-top: 110px;
             }
+            .media-banner {
+                padding: 18px 16px;
+            }
+            .media-text {
+                font-size: 1.05rem;
+            }
+            .media-btn {
+                width: 100%;
+                justify-content: center;
+            }
             .hero-box {
                 padding: 22px 18px;
             }
@@ -425,6 +515,22 @@
     </header>
 
     <div class="container">
+
+        <!-- メディア掲載・反響のお知らせ -->
+        <section class="media-banner">
+            <span class="media-badge">📰 新聞掲載・大きな反響に感謝！</span>
+            <p class="media-text">
+                12月13日に岩手日日さんと岩手日報さんに大きく取り上げていただき、大きな反響をいただいています。
+            </p>
+            <div class="media-links">
+                <a href="https://www.iwanichi.co.jp/2026/12/13/18662124/" target="_blank" rel="noopener noreferrer" class="media-btn btn-newspaper">
+                    <span>📰</span> 岩手日日新聞の記事を読む ↗
+                </a>
+                <a href="https://www.facebook.com/tadashi.iizawa/posts/pfbid0cAWhxuP7xPqW7MgFfzYmf9Vi5ypEtAcNb1BHbFw9N7DYWNaZ4hGQuhgEQVSQ3mYZl?locale=ja_JP" target="_blank" rel="noopener noreferrer" class="media-btn btn-facebook">
+                    <span>📘</span> 同級生・飯沢匡 岩手県議会議員のFacebook記事【バラ書ありがとう🥰】 ↗
+                </a>
+            </div>
+        </section>
 
         <!-- ご挨拶・閉店のお知らせ -->
         <section id="greeting" class="hero-box">
@@ -490,10 +596,10 @@
             <div class="sale-card">
                 <div class="sale-card-header">
                     <span class="tag-red">好評発売中</span>
-                    <h3>県民手帳・各種手帳・日記・2027年カレンダー</h3>
+                    <h3>各種手帳・日記・2027年カレンダー</h3>
                 </div>
                 <p style="margin-bottom: 0;">新年の準備に欠かせない手帳やカレンダーも取り揃えております。<br>
-                <strong>※「県民手帳」は残りわずかです！</strong></p>
+                <span class="sold-out-notice">※「県民手帳」は売切れました</span></p>
             </div>
 
             <!-- 店長イチオシ厳選グルメ -->
