@@ -3,219 +3,572 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>小原書店 異業種POP UP特設サイト</title>
+    <title>小原書店｜78年間ありがとうございました・注文専門書店スタートのご案内</title>
     <style>
         :root {
-            --bg-top: #f4f6f9;
-            --bg-flyer: #ffffff;
-            --accent-silver: #e0e6ed;
-            --accent-soba: #33691e;
-            --accent-tea: #01579b;
-            --accent-honey: #bf360c;
-            --accent-ohotuku: #d84315;
-            --text-dark: #333333;
+            --bg-main: #f8f7f4;
+            --bg-card: #ffffff;
+            --primary-navy: #1d3557;
+            --accent-red: #b71c1c;
+            --accent-red-light: #fdf2f2;
+            --accent-gold: #8d6e63;
+            --accent-green: #2e7d32;
+            --accent-green-light: #f1f8e9;
+            --text-dark: #2c2c2c;
+            --text-muted: #555555;
+            --border-color: #e0dcd3;
         }
-        body { margin: 0; font-family: 'Helvetica Neue', Arial, 'Hiragino Mincho ProN', 'Yu Mincho', serif; color: var(--text-dark); background-color: var(--bg-top); line-height: 1.6; }
-        header { background-color: #333; color: white; position: fixed; width: 100%; top: 0; z-index: 1000; }
-        .shop-name { text-align: center; padding: 10px 0; font-size: 1.1rem; border-bottom: 1px solid #555; }
-        nav { display: flex; justify-content: center; overflow-x: auto; background: #444; }
-        nav button { background: none; border: none; color: white; padding: 15px 18px; cursor: pointer; font-size: 0.95rem; font-weight: bold; white-space: nowrap; display: flex; align-items: center; gap: 4px; }
-        nav button.active { border-bottom: 3px solid var(--accent-silver); background: #555; }
-        .page { display: none; padding-top: 100px; min-height: 100vh; box-sizing: border-box; }
-        .page.active { display: block; animation: fadeIn 0.4s; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        .container { max-width: 1000px; margin: 0 auto; padding: 20px 5% 80px; }
-        
-        /* 4コマパネルのスタイル */
-        .featured-display { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-bottom: 30px; }
-        .display-card { flex: 1 1 200px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); position: relative; cursor: pointer; min-width: 200px; }
-        .display-img { height: 250px; background-size: cover; background-position: center; transition: transform 0.5s ease; }
-        .display-card:hover .display-img { transform: scale(1.05); }
-        .display-text { position: absolute; bottom: 0; width: 100%; text-align: center; padding: 10px; color: white; font-weight: bold; font-size: 1.1rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
-        
-        /* チラシ掲載用（2ページ目）のスタイル */
-        #page-flyer { background-color: var(--bg-flyer); }
-        .flyer-wrapper { text-align: center; margin: 20px 0; }
-        .flyer-img { width: 100%; max-width: 900px; height: auto; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
-        .flyer-points { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 30px; }
-        .point-badge { background: #fdf2f4; border: 2px solid #d9534f; color: #d9534f; padding: 10px 20px; border-radius: 50px; font-weight: bold; font-size: 0.95rem; }
-        .back-btn { display: inline-block; background: #333; color: white; padding: 12px 30px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 30px; cursor: pointer; border: none; font-size: 1rem; transition: background 0.2s; }
-        .back-btn:hover { background: #555; }
 
-        /* フッター・その他 */
-        .footer-section { background-color: #333; color: white; padding: 40px 30px; border-radius: 12px; margin-top: 30px; }
-        .footer-flex { display: flex; flex-wrap: wrap; gap: 30px; align-items: center; }
-        .footer-info { flex: 1 1 300px; text-align: center; }
-        .footer-map { flex: 1 1 300px; height: 250px; border-radius: 8px; overflow: hidden; background: #eee; }
-        .footer-map iframe { width: 100%; height: 100%; border: none; }
-        
-        @media (max-width: 600px) { .footer-flex { flex-direction: column; } .featured-display { flex-direction: column; } .display-card { min-width: 100%; } .display-img { height: 180px; } .point-badge { width: 100%; text-align: center; } }
-        
-        /* アイコンのスタイル */
-        .icon-soba { color: #8af013; text-shadow: 0 0 8px rgba(138, 240, 19, 0.6); font-weight: bold; }
-        .icon-tea { color: #3adaff; text-shadow: 0 0 8px rgba(58, 218, 255, 0.6); font-weight: bold; }
-        .icon-honey { color: #ffab91; vertical-align: middle; }
-        .icon-ohotuku { color: #ff6e40; vertical-align: middle; }
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+            color: var(--text-dark);
+            background-color: var(--bg-main);
+            line-height: 1.8;
+        }
+
+        /* ヘッダー・ナビゲーション */
+        header {
+            background-color: var(--primary-navy);
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .shop-name {
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            letter-spacing: 0.08em;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .shop-sub {
+            font-size: 0.8rem;
+            font-weight: normal;
+            display: block;
+            color: #d8e2dc;
+            margin-top: 2px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+            background: #14263f;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: background 0.2s;
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* メインコンテナ */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 115px 5% 60px;
+        }
+
+        /* ヒーローセクション（感謝と重要なお知らせ） */
+        .hero-box {
+            background: var(--bg-card);
+            padding: 35px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--primary-navy);
+            color: white;
+            padding: 5px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-family: sans-serif;
+            margin-bottom: 15px;
+        }
+
+        .hero-title {
+            color: var(--primary-navy);
+            font-size: 1.7rem;
+            line-height: 1.45;
+            margin: 0 0 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .important-notice {
+            background: var(--accent-red-light);
+            border: 2px solid var(--accent-red);
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .important-notice .date-highlight {
+            color: var(--accent-red);
+            font-size: 1.25rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .important-notice .last-day-time {
+            background: var(--accent-red);
+            color: white;
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            font-family: sans-serif;
+            margin-top: 6px;
+        }
+
+        /* お客様の声ボックス */
+        .thanks-voice-box {
+            background: #faf8f5;
+            border-left: 4px solid var(--accent-gold);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .thanks-voice-box h3 {
+            color: var(--accent-gold);
+            margin-top: 0;
+            font-size: 1.15rem;
+        }
+
+        .voice-quote {
+            font-style: italic;
+            color: #444;
+            background: white;
+            padding: 12px 16px;
+            border-radius: 6px;
+            border: 1px dashed #ccc;
+            margin: 12px 0;
+        }
+
+        /* セクション見出し */
+        .section-heading {
+            background: var(--primary-navy);
+            color: white;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            margin: 45px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-heading.sale-heading {
+            background: var(--accent-red);
+        }
+
+        .section-heading.new-start-heading {
+            background: var(--accent-green);
+        }
+
+        /* セールカード */
+        .sale-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .sale-card {
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+        }
+
+        .sale-card.highlight-card {
+            border: 2px solid var(--accent-red);
+            background: #fffafa;
+        }
+
+        .sale-card-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .tag-red {
+            background: var(--accent-red);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            font-family: sans-serif;
+        }
+
+        .tag-new {
+            background: #e65100;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            font-family: sans-serif;
+        }
+
+        .sale-card h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+        }
+
+        .big-discount {
+            color: var(--accent-red);
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .item-list {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .item-list li {
+            margin-bottom: 6px;
+        }
+
+        .price-tag {
+            font-weight: bold;
+            color: var(--accent-red);
+            font-family: sans-serif;
+        }
+
+        .note-small {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        /* 1月からの注文書店案内 */
+        .new-system-box {
+            background: var(--bg-card);
+            border: 2px solid var(--accent-green);
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .step-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .step-card {
+            background: var(--accent-green-light);
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 4px solid var(--accent-green);
+        }
+
+        .step-num {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            font-weight: bold;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-family: sans-serif;
+            margin-bottom: 8px;
+        }
+
+        .step-card h4 {
+            margin: 0 0 10px;
+            font-size: 1.1rem;
+            color: #1b5e20;
+        }
+
+        .drive-thru-note {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            color: #1b5e20;
+            margin-top: 10px;
+            font-size: 0.95rem;
+            border: 1px solid #c8e6c9;
+        }
+
+        /* お問い合わせ・フッター */
+        .footer-section {
+            background-color: var(--primary-navy);
+            color: white;
+            padding: 35px 25px;
+            border-radius: 12px;
+            margin-top: 45px;
+        }
+
+        .footer-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .footer-info {
+            flex: 1 1 320px;
+        }
+
+        .footer-info h3 {
+            margin-top: 0;
+            font-size: 1.4rem;
+            border-bottom: 1px solid rgba(255,255,255,0.25);
+            padding-bottom: 10px;
+        }
+
+        .contact-links a {
+            color: #ffeb3b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-links a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-lastday {
+            background: rgba(183, 28, 28, 0.9);
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .footer-map {
+            flex: 1 1 300px;
+            height: 260px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #eee;
+        }
+
+        .footer-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding-top: 110px;
+            }
+            .hero-box {
+                padding: 22px 18px;
+            }
+            .hero-title {
+                font-size: 1.35rem;
+            }
+            .footer-flex {
+                flex-direction: column;
+            }
+            .footer-map {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
+
     <header>
-        <div class="shop-name">小原書店 異業種POP UP</div>
+        <div class="shop-name">
+            小原書店
+            <span class="shop-sub">78年間の感謝と「注文専門書店」スタートのご案内</span>
+        </div>
         <nav>
-            <button class="tab-btn active" id="tab-top" onclick="switchPage('page-top')">トップ</button>
-            <button class="tab-btn" id="tab-soba" onclick="switchPage('page-flyer', 'soba')"><span class="icon-soba">🥢</span>池森そば</button>
-            <button class="tab-btn" id="tab-tea" onclick="switchPage('page-flyer', 'tea')"><span class="icon-tea">🍵</span>京都ごえん茶</button>
-            <button class="tab-btn" id="tab-honey" onclick="switchPage('page-flyer', 'honey')"><span class="icon-honey">🍯</span>& HONEY</button>
-            <button class="tab-btn" id="tab-ohotuku" onclick="switchPage('page-flyer', 'ohotuku')"><span class="icon-ohotuku">🐟</span>オホーツク海鮮ギフト</button>
+            <a href="#greeting">ご挨拶</a>
+            <a href="#sale">感謝売り尽くしセール</a>
+            <a href="#new-order">1月からのご注文</a>
+            <a href="#access">営業時間・アクセス</a>
         </nav>
     </header>
 
-    <div id="page-top" class="page active">
-        <div class="container">
-            <div style="background: white; padding: 30px; border-radius: 12px; margin-bottom: 30px; border: 1px solid #ddd; line-height: 1.8;">
-                <h1 style="color: #0073a8; text-align: center; font-size: 1.8rem; margin: 0 0 15px;">【小原書店】<br>夏ギフト特集の4大POP UP 開催中！</h1>
-                <p style="margin-top: 0; text-align: center;">いつもありがとうございます。小原書店です。<br>
-                7月から新しくスタートした「4つの異業種ポップアップ」。<br><strong>8月31日まで開催</strong>しております！</p>
+    <div class="container">
 
-                <ul style="list-style: none; padding-left: 0; font-weight: bold; color: #333; margin: 15px 0; text-align: center;">
-                    <li style="margin-bottom: 5px;">1.「池森そば」 夏はそば！厳選７種類のそばを食べ比べ</li>
-                    <li style="margin-bottom: 5px;">2.「京都ぎょくろのごえん茶」 夏のごあいさつギフト！</li>
-                    <li style="margin-bottom: 5px;">3.「& HONEY」 夏の朝に、ひとさじのごほうび！</li>
-                    <li style="margin-bottom: 5px;">4.「オホーツク海鮮ギフト」 お中元や帰省のごちそうを網走から。</li>
+        <!-- ご挨拶・閉店のお知らせ -->
+        <section id="greeting" class="hero-box">
+            <span class="hero-badge">大東町の皆さまへ大切なお知らせ</span>
+            <h1 class="hero-title">78年間ありがとうございました。<br>これからもよろしくお願いいたします。</h1>
+
+            <p>大東町の皆さま、いつも小原書店をご利用いただき誠にありがとうございます。</p>
+            <p>先月お知らせいたしました通り、当店は<strong>【12月31日（木）】</strong>をもちまして、78年間続けてまいりました店頭販売を終了いたします。<br>
+            これまでの温かいご愛顧に、心より深く感謝申し上げます。</p>
+
+            <div class="important-notice">
+                <span class="date-highlight">店頭販売終了日：12月31日（木）</span>
+                <span class="last-day-time">★最終日営業時間：10:00 〜 15:00閉店</span>
+            </div>
+
+            <div class="thanks-voice-box">
+                <h3>★ 11月、多くのお声を寄せていただき胸がいっぱいです</h3>
+                <p>先月の発表以降、本当にたくさんのお客様がお店に足を運んでくださり、あたたかい励ましや惜しむお言葉を数多くいただきました。</p>
+                <div class="voice-quote">
+                    「急でびっくりしました」「ショックです…」<br>
+                    「子どもの頃から通っていたので本当に寂しく、残念です」<br>
+                    「大東高校に通っていた時は毎日来ました」
+                </div>
+                <p style="margin-bottom: 0;">長きにわたり、皆さまの人生や学びのそばに置いていただいていたのだと、改めて感謝の気持ちで胸がいっぱいです。本当にありがとうございます。</p>
+            </div>
+
+            <p>皆さまからいただいたその温かいお気持ちを胸に、<strong>来年1月からは、お電話一本で本や雑誌、文具をお取り寄せする『注文専門書店』として新しくスタート</strong>いたします。<br>
+            小中高校や皆さまの図書など、地域に必要な教育や読書の環境づくりに、これからも微力ながら一役を担ってまいります。</p>
+        </section>
+
+        <!-- 感謝売り尽くしセール -->
+        <h2 id="sale" class="section-heading sale-heading">
+            <span>🛍️</span> 店頭「感謝売り尽くしセール」ラスト1ヶ月！（12月31日まで）
+        </h2>
+        <p>78年間の感謝を込め、12月はさらにパワーアップして皆さまをお迎えいたします！</p>
+
+        <div class="sale-grid">
+            <!-- 目玉：文具50%OFF -->
+            <div class="sale-card highlight-card">
+                <div class="sale-card-header">
+                    <span class="tag-red">目玉企画</span>
+                    <h3>店頭の文具が <span class="big-discount">【謝恩価格 50％OFF（半額）】！</span></h3>
+                </div>
+                <p>ノート・筆記具・ファイル、他ではあまり売っていない「お花紙」など、一流メーカー品の在庫限りの大特価です。ぜひお立ち寄りください。</p>
+            </div>
+
+            <!-- ボンボンドロップシール -->
+            <div class="sale-card">
+                <div class="sale-card-header">
+                    <span class="tag-new">話題の新入荷</span>
+                    <h3>「ボンボンドロップシール」入荷しました！</h3>
+                </div>
+                <ul class="item-list">
+                    <li><strong>ドラえもん</strong></li>
+                    <li><strong>クレヨンしんちゃん</strong></li>
+                    <li><strong>mofusand（ドーナツにゃん・うさにゃん）</strong></li>
                 </ul>
-
-                <p style="text-align: center; font-weight: bold; color: #0073a8; margin-top: 25px; margin-bottom: 0;">
-                    チラシをご覧いただけます！<br>
-                    ぜひ以下の写真をタップしてくださいm(_ _)m
-                </p>
+                <p class="note-small">※新入荷品のため割引対象外・定価販売となります。人気商品のためお早めにどうぞ！<br>
+                <strong>★それ以外のシールは、なんと50％OFF！</strong></p>
             </div>
 
-            <div class="featured-display">
-                <div class="display-card" onclick="switchPage('page-flyer', 'soba')">
-                    <div class="display-img" style="background-image:url('IMG_1.jpg')"></div>
-                    <div class="display-text" style="background: rgba(51, 105, 30, 0.8);">池森そば</div>
+            <!-- 手帳・カレンダー -->
+            <div class="sale-card">
+                <div class="sale-card-header">
+                    <span class="tag-red">好評発売中</span>
+                    <h3>県民手帳・各種手帳・日記・2027年カレンダー</h3>
                 </div>
-                <div class="display-card" onclick="switchPage('page-flyer', 'tea')">
-                    <div class="display-img" style="background-image:url('IMG_2.jpg')"></div>
-                    <div class="display-text" style="background: rgba(1, 87, 155, 0.8);">京都ぎょくろのごえん茶</div>
+                <p style="margin-bottom: 0;">新年の準備に欠かせない手帳やカレンダーも取り揃えております。<br>
+                <strong>※「県民手帳」は残りわずかです！</strong></p>
+            </div>
+
+            <!-- 店長イチオシ厳選グルメ -->
+            <div class="sale-card">
+                <div class="sale-card-header">
+                    <span class="tag-new">店長イチオシ</span>
+                    <h3>年末の食卓・冬休みに嬉しい厳選グルメ販売中！</h3>
                 </div>
-                <div class="display-card" onclick="switchPage('page-flyer', 'honey')">
-                    <div class="display-img" style="background-image:url('IMG_3.jpg')"></div>
-                    <div class="display-text" style="background: rgba(191, 54, 12, 0.8);">& HONEY</div>
+                <ul class="item-list">
+                    <li>西日本限定「うまかっちゃん（5個パック）」 <span class="price-tag">1,000円</span></li>
+                    <li>絶品！「にんにくペペロンチーノソース」 <span class="price-tag">899円</span></li>
+                    <li>限定！「ニンスコ」 <span class="price-tag">889円</span> → 旨辛「にんにくタバスコ」！ピザ・パスタ・お肉にどうぞ。</li>
+                    <li>本格派！「北海道完熟トマトのチキンカレー」 <span class="price-tag">637円</span></li>
+                </ul>
+                <p class="note-small">※いずれも数量限定です。年末年始のストックやお土産にもぜひどうぞ！</p>
+            </div>
+        </div>
+
+        <!-- 1月からの新しいご注文・お引渡し -->
+        <h2 id="new-order" class="section-heading new-start-heading">
+            <span>📖</span> 1月からの新しいご注文・お引渡しについて
+        </h2>
+
+        <div class="new-system-box">
+            <p style="margin-top: 0;">1月から形は変わりますが、紙の本の良さをお伝えしながら、地域に寄り添う本屋としてできる限りの役割を果たしてまいります。どうぞお気軽にご利用ください。</p>
+
+            <div class="step-cards">
+                <div class="step-card">
+                    <span class="step-num">STEP 1 ご注文方法</span>
+                    <h4>お電話・FAX・メールでお受けします</h4>
+                    <p style="margin-bottom: 0;">本や雑誌、文具のご注文は、これまで通りお電話一本・FAX・メールにて承ります。書名やメーカーが曖昧な場合もお気軽にご相談ください。</p>
                 </div>
-                <div class="display-card" onclick="switchPage('page-flyer', 'ohotuku')">
-                    <div class="display-img" style="background-image:url('IMG_4.jpg')"></div>
-                    <div class="display-text" style="background: rgba(216, 67, 21, 0.8);">オホーツク海鮮ギフト</div>
+
+                <div class="step-card">
+                    <span class="step-num">STEP 2 お引渡し場所</span>
+                    <h4>執務室「ひなたぼっこ」窓口にてお渡し</h4>
+                    <p style="margin-bottom: 0;">商品のお引渡しは、駐車場に面した執務室「ひなたぼっこ」の窓口にて行います。</p>
+                    <div class="drive-thru-note">
+                        🚗 お車を横付けしてドライブスルー感覚でお受け取りいただけます！
+                    </div>
                 </div>
             </div>
-                
-            <div style="text-align: center; color: #aaa; margin: 20px 0;">◆◇◆◇◆◇◆◇◆◇◆◇◆</div>
 
-            <h3 style="color: #d9534f; text-align: center; margin-top:0;">【営業時間変更のお知らせ】（終了時間30分延長）</h3>
-            <p style="text-align: center; font-weight: bold; font-size: 1.1rem; margin-bottom: 0;">
-                月曜日から土曜日 10時から18時30分まで<br>
-                日曜日 お休み
+            <p style="text-align: center; font-weight: bold; margin-bottom: 0; color: var(--primary-navy);">
+                店頭でお会いできるのも今月いっぱいとなりました。<br>
+                お近くをお通りの際は、ぜひお気軽にお立ち寄りください。
             </p>
+        </div>
 
-            <div style="text-align: center; color: #aaa; margin: 20px 0;">◆◇◆◇◆◇◆◇◆◇◆◇◆</div>
-
-            <div style="background: white; padding: 25px; border-radius: 12px; margin-bottom: 20px; border-left: 5px solid #333;">
-                <h3 style="margin-top:0;">📖 「東日本大震災津波は終わらない」（桒田但馬／佐藤博／森本晋也 編、ナカニシヤ出版、税込3630円）</h3>
-                <p>一関市大東町興田出身の佐藤博さんと猿沢出身の菅原将樹さん（第23章）が共同執筆者としてかかわっていて、大東出身の2人が関係する書籍です。<br>2026/6/21付の岩手日報でも紹介されていました。<br>岩手15年の復興検証をベースに、未来の災害に備える防災を全国に発信する、「いわて防災復興研究会」を中心とした調査研究の成果です。</p>
-            </div>
-
-            <div style="background: white; padding: 25px; border-radius: 12px; margin-bottom: 20px; border-left: 5px solid #005b8c;">
-                <h3 style="margin-top:0;">📖 【児童書】「ぼくへのレファレンス」（岩崎 まさえ／著、国土社、税込1650円）</h3>
-                <p>著者の岩崎まさえ先生はお隣の奥州市出身で、実際に岩手県立図書館や奥州市立水沢図書館で「郷土史のレファレンス（調査相談）」を担当されていた元司書さんです。まさに岩手の図書館事情と郷土史を知り尽くした方が書いた、デビュー単行本となります。<br>物語は、図書館で職場体験をする主人公が、謎の少年から「不思議な記号」についての調べものを依頼され、南部藩の百姓一揆の謎に迫っていくという、極上の「図書館ミステリー」です。</p>
-            </div>
-            
-            <div style="background: white; padding: 25px; border-radius: 12px; margin-bottom: 20px; border-left: 5px solid #777;">
-                <h3 style="margin-top:0;">📄 「５円コピー」好評稼働中！</h3>
-                <p>大東町に「５円コピー」は当店だけ。経費半減！カラーコピーも30円。</p>
-            </div>
-            
-            <div class="footer-section">
-                <div class="footer-flex">
-                    <div class="footer-info">
-                        <h3 style="margin-top:0; color:var(--accent-silver);">小原書店</h3>
-                        <p style="margin-bottom: 10px;">岩手県一関市大東町摺沢字但馬崎１５－２</p>
-                        <p>電話：0191-75-3151<br>営業時間：10:00〜18:30<br>定休日：日曜日</p>
-                    </div>
-                    <div class="footer-map">
-                        <iframe src="https://maps.google.co.jp/maps?q=小原書店,+岩手県一関市大東町摺沢字但馬崎１５−２&output=embed&t=m&z=16&hl=ja" allowfullscreen="" loading="lazy"></iframe>
+        <!-- お問い合わせ・営業時間のご案内 -->
+        <footer id="access" class="footer-section">
+            <div class="footer-flex">
+                <div class="footer-info">
+                    <h3>お問い合わせ・営業時間のご案内</h3>
+                    <p style="font-size: 1.15rem; font-weight: bold; margin-bottom: 8px;">小原書店</p>
+                    <p class="contact-links" style="margin: 8px 0;">
+                        電話：<a href="tel:0191753151">0191-75-3151</a><br>
+                        FAX：0191-75-2222<br>
+                        メール：<a href="mailto:obarashoten@gmail.com">obarashoten@gmail.com</a>
+                    </p>
+                    <p style="margin: 12px 0;">
+                        住所：〒029-0523 岩手県一関市大東町摺沢字但馬崎15-2<br>
+                        通常営業時間：10:00〜18:30（定休日：日曜日）
+                    </p>
+                    <div class="footer-lastday">
+                        ★最終日営業時間：12月31日（木）10:00〜15:00閉店
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="page-flyer" class="page">
-        <div class="container" style="text-align: center;">
-            <h2 style="border-color: #0073a8; color: #0073a8;">夏ギフト特集 異業種POP UP チラシ</h2>
-            <p style="font-weight: bold; margin-bottom: 20px;">画像をピンチイン（指で拡大）して細かい内容までご覧いただけます。</p>
-            
-            <div class="flyer-wrapper">
-                <img src="obara-frier-1200px.jpg" alt="小原書店 夏ギフト特集 異業種POP UP チラシ" class="flyer-img">
-            </div>
-
-            <div class="flyer-points">
-                <div class="point-badge">🎟️ 大東町共通商品券も使えます！</div>
-                <div class="point-badge">🛜 店内 Free Wi-Fi 完備</div>
-                <div class="point-badge">🕒 営業時間 10:00〜18:30（30分延長中）</div>
-            </div>
-
-            <div style="margin-top: 40px;">
-                <button class="back-btn" onclick="switchPage('page-top')">◀ トップページに戻る</button>
-            </div>
-
-            <div class="footer-section" style="text-align: left;">
-                <div class="footer-flex">
-                    <div class="footer-info">
-                        <h3 style="margin-top:0; color:var(--accent-silver);">小原書店</h3>
-                        <p style="margin-bottom: 10px;">岩手県一関市大東町摺沢字但馬崎１５－２</p>
-                        <p>電話：0191-75-3151<br>営業時間：10:00〜18:30<br>定休日：日曜日</p>
-                    </div>
-                    <div class="footer-map">
-                        <iframe src="https://maps.google.co.jp/maps?q=小原書店,+岩手県一関市大東町摺沢字但馬崎１５−２&output=embed&t=m&z=16&hl=ja" allowfullscreen="" loading="lazy"></iframe>
-                    </div>
+                <div class="footer-map">
+                    <iframe src="https://maps.google.co.jp/maps?q=小原書店,+岩手県一関市大東町摺沢字但馬崎１５−２&output=embed&t=m&z=16&hl=ja" allowfullscreen="" loading="lazy"></iframe>
                 </div>
             </div>
-        </div>
+        </footer>
+
     </div>
 
-    <script>
-        function switchPage(pageId, tabName) {
-            // すべてのページを非表示にする
-            var pages = document.querySelectorAll('.page');
-            pages.forEach(function(page) {
-                page.classList.remove('active');
-            });
-            
-            // すべてのナビゲーションボタンの選択状態を解除する
-            var tabs = document.querySelectorAll('.tab-btn');
-            tabs.forEach(function(tab) {
-                tab.classList.remove('active');
-            });
-
-            // 指定されたページを表示する
-            var targetPage = document.getElementById(pageId);
-            if (targetPage) {
-                targetPage.classList.add('active');
-            }
-
-            // 指定されたタブボタンを選択状態にする
-            if (pageId === 'page-top') {
-                document.getElementById('tab-top').classList.add('active');
-            } else if (tabName) {
-                var activeTab = document.getElementById('tab-' + tabName);
-                if (activeTab) {
-                    activeTab.classList.add('active');
-                }
-            }
-
-            // ページ上部へスムーズにスクロールする
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    </script>
 </body>
 </html>
